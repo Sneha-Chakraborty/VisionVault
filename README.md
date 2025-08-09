@@ -74,7 +74,7 @@ No images, tags, or layouts ever leave your browser — everything is stored in 
 
 ### 1. Clone the repo
 
-`git clone https://github.com/your-username/visionvault.git`
+`git clone https://github.com/Sneha-Chakraborty/VisionVault.git`
 
 `cd visionvault`
 
