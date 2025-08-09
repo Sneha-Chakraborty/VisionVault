@@ -1,0 +1,51 @@
+// src/lib/useLocalStorage.js
+import { useEffect, useState } from "react";
+
+/**
+ * useLocalStorage — Sync a piece of state with localStorage.
+ *
+ * @param {string} key - The localStorage key to use.
+ * @param {*} initialValue - Default value if nothing is stored yet.
+ *
+ * @returns {[any, Function]} - [value, setValue] just like useState
+ *
+ * Example:
+ * const [images, setImages] = useLocalStorage("images", []);
+ */
+export default function useLocalStorage(key, initialValue) {
+  const readValue = () => {
+    try {
+      const item = window.localStorage.getItem(key);
+      return item ? JSON.parse(item) : initialValue;
+    } catch (error) {
+      console.warn(`Error reading localStorage key “${key}”:`, error);
+      return initialValue;
+    }
+  };
+
+  const [storedValue, setStoredValue] = useState(readValue);
+
+  const setValue = (value) => {
+    try {
+      const valueToStore =
+        value instanceof Function ? value(storedValue) : value;
+      setStoredValue(valueToStore);
+      window.localStorage.setItem(key, JSON.stringify(valueToStore));
+    } catch (error) {
+      console.warn(`Error setting localStorage key “${key}”:`, error);
+    }
+  };
+
+  useEffect(() => {
+    // Sync with changes from other tabs
+    const handleStorageChange = (event) => {
+      if (event.key === key) {
+        setStoredValue(event.newValue ? JSON.parse(event.newValue) : initialValue);
+      }
+    };
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
+  }, [key]);
+
+  return [storedValue, setValue];
+}

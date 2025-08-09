@@ -1,0 +1,43 @@
+/* src/index.css (Tailwind v4) */
+@import "tailwindcss";
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #111827;
+  --color-border: #e5e7eb;
+}
+.dark {
+  --color-bg: #0f172a;
+  --color-text: #f1f5f9;
+  --color-border: #374151;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: color 0.3s ease, background-color 0.3s ease;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+html, body, #root { height: 100%; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background-color: var(--color-border); border-radius: 4px; }
+
+/* Optional custom classes (still fine in v4) */
+@layer components {
+  .card {
+    @apply rounded-lg border border-[var(--color-border)] shadow-sm bg-white dark:bg-neutral-900;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600;
+  }
+  .btn-outline {
+    @apply border border-[var(--color-border)] text-[var(--color-text)] hover:bg-neutral-100 dark:hover:bg-neutral-800;
+  }
+}

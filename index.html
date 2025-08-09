@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="VisionVault — Organize photos, create collages, and build vision boards."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>VisionVault</title>
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+
+    <!-- Pre-init theme to avoid flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem("vv_theme_mode") || "system";
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var isDark = mode === "dark" || (mode === "system" && prefersDark);
+          var root = document.documentElement;
+          if (isDark) root.classList.add("dark");
+          else root.classList.remove("dark");
+        } catch (e) {
+          /* no-op */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
